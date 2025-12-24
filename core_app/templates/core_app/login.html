@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="{% static 'core_app/style.css' %}">
+</head>
+<body class="auth-body">
+    <div class="auth-box glass-panel">
+        <h2>Вход</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="buy-btn full-width">Войти</button>
+        </form>
+        <p class="switch-auth">Нет аккаунта? <a href="{% url 'pricing' %}">Регистрация</a></p>
+    </div>
+</body>
+</html>

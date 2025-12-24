@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="{% static 'core_app/style.css' %}">
+</head>
+<body class="auth-body">
+    <div class="auth-box glass-panel">
+        <h2>Регистрация</h2>
+        <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">
+            Выбранный план: <span style="color: var(--accent-pink); font-weight: bold;">{{ plan|upper }}</span>
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="plan_field" value="{{ plan }}">
+            
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+            
+            <button type="submit" class="buy-btn pink full-width">Оплатить и войти</button>
+        </form>
+        <p class="switch-auth">Есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+</body>
+</html>

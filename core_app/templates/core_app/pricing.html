@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicAPP Premium</title>
+    <link rel="stylesheet" href="{% static 'core_app/style.css' %}">
+</head>
+<body class="pricing-body">
+    <div class="pricing-container">
+        <h1 class="logo-large">MusicAPP</h1>
+        <p class="subtitle">Слушай музыку без ограничений.</p>
+        
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Ежемесячно</h3>
+                <div class="price-val">1 790 ₸</div>
+                <p class="desc">1 месяц бесплатно</p>
+                <a href="{% url 'register' %}?plan=monthly" class="buy-btn">Попробовать</a>
+            </div>
+
+            <div class="price-card popular">
+                <div class="badge">Выгодно</div>
+                <h3>3 Месяца</h3>
+                <div class="price-val">4 490 ₸</div>
+                <p class="desc">Экономия 15%</p>
+                <a href="{% url 'register' %}?plan=quarterly" class="buy-btn pink">Попробовать</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Ежегодно</h3>
+                <div class="price-val">1 124 ₸<span>/мес</span></div>
+                <p class="desc">12 месяцев доступа</p>
+                <a href="{% url 'register' %}?plan=yearly" class="buy-btn">Попробовать</a>
+            </div>
+        </div>
+
+        <p class="login-link">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+</body>
+</html>
